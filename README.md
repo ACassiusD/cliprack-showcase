@@ -1,54 +1,33 @@
 # ClipRack
 
-### Save the clip. Keep the context. Find it again.
+Save videos, posts and links into one searchable library on iPhone and iPad.
 
-**[Download on the App Store](https://apps.apple.com/ca/app/cliprack/id6753157631) · [Product website](https://www.cliprack.app/) · [Technical architecture](ARCHITECTURE.md) · [Privacy policy](https://www.spoonfedbytes.com/cliprack/privacy/)**
+**[App Store](https://apps.apple.com/ca/app/cliprack/id6753157631) · [Website](https://www.cliprack.app/) · [How it's built](ARCHITECTURE.md) · [Privacy](https://www.spoonfedbytes.com/cliprack/privacy/)**
 
-An iPhone and iPad app for saving videos, posts and web links into one searchable library. Capture from the iOS share sheet, organize by category and source, and return to useful content without searching across apps.
+<a href="https://apps.apple.com/ca/app/cliprack/id6753157631"><img src="assets/app-store.webp" alt="ClipRack library, search and categories" width="280"></a>
 
-React Native · Expo · TypeScript · MMKV · Supabase · RevenueCat · iOS share extension
+## The app in 30 seconds
 
-## At a glance
+- **Save:** capture supported content from the iOS share sheet or inside the app.
+- **Organize:** add categories, notes and custom titles.
+- **Find:** search your library and filter by platform.
+- **Sync:** keep a local free library or use premium cloud sync across devices.
 
-| | |
+## Technical overview
+
+| Part | Built with / purpose |
 | --- | --- |
-| Product | A searchable, categorized library of saved content |
-| Platform | iPhone and iPad · publicly listed on the App Store |
-| Core engineering | Share extension, account-scoped storage, local/cloud migration and metadata pipelines |
-| Explore | [Architecture and tradeoffs](ARCHITECTURE.md) |
+| App | React Native, Expo and TypeScript |
+| Capture | iOS share extension |
+| Device storage | MMKV with separate guest and account libraries |
+| Cloud | Supabase authentication and library storage |
+| Subscriptions | RevenueCat premium entitlements |
+| Content previews | URL parsing, metadata and thumbnail handling |
 
-## See the app
+**Engineering focus:** keeping the app and share extension consistent, moving libraries between local and cloud storage, and preserving categories during account changes.
 
-<a href="https://apps.apple.com/ca/app/cliprack/id6753157631"><img src="assets/app-store.webp" alt="ClipRack searchable library and categories — official App Store screenshot" width="280"></a>
+[Read the architecture overview →](ARCHITECTURE.md)
 
-*Official App Store screenshot, copied from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
+---
 
-## What you can do
-
-- **Capture:** save supported links from the iOS share sheet or inside the app.
-- **Organize:** use color-coded categories, notes and custom titles.
-- **Find:** search saved content and filter by platform.
-- **Choose storage:** local free libraries or premium cloud sync across devices.
-
-## Engineering at a glance
-
-| Area | Design focus |
-| --- | --- |
-| Account isolation | Guest and signed-in libraries use separate scopes; storage routing follows account state. |
-| Tier transitions | Upgrade and downgrade flows move library records while preserving category relationships and handling duplicates. |
-| Extension consistency | Capture follows the active account, storage mode and limits shared with the main application. |
-| External content | URL normalization, metadata extraction, thumbnail refresh and embed fallbacks address differences between sources. |
-
-**[Explore the architecture →](ARCHITECTURE.md)** — system diagram, component responsibilities, data flow, tradeoffs and validation boundaries.
-
-## Availability and scope
-
-ClipRack is publicly available on the App Store for iPhone and iPad. The listing showed version 1.0.7 when reviewed. Source documentation and the distributed release can differ; this showcase has not independently tested the current store build.
-
-Free libraries are device-local. Premium sync depends on account and subscription status. Playback, metadata and thumbnails depend on third-party platforms and content availability. Photos import support does not imply cloud backup of every original media file.
-
-Public listing and links reviewed December 1, 2026. Availability can vary by region.
-
-## About this showcase
-
-This is a public portfolio overview of a private-source application. It contains curated documentation and public store imagery, without application source code, user records, credentials, deployment identifiers or private repository links.
+Available on the App Store for iPhone and iPad. Embedded content depends on the source platform. This repository showcases the product and technical design; application source remains private. Screenshot from the official App Store listing.
