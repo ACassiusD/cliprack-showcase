@@ -47,4 +47,6 @@ Transitions need explicit handling: guest data can be merged into a signed-in lo
 
 ## Validation boundary
 
+The app has a verified public App Store listing. The engineering validation notes below describe the reviewed source documentation, not a current audit of the distributed release.
+
 This summary describes documented architecture and intended migration behavior. Some source documents mix implementation details with recommended flows. It does not establish that every transition has passed current end-to-end testing, nor does it claim measured performance or complete offline cloud synchronization.
