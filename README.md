@@ -2,49 +2,53 @@
 
 ### Save the clip. Keep the context. Find it again.
 
-ClipRack is an iOS-focused React Native app for collecting video and web links in a categorized library. Its share extension captures supported links from other apps, while a thumbnail gallery, platform filters and color-coded categories help users return to what they saved.
+**[Download on the App Store](https://apps.apple.com/ca/app/cliprack/id6753157631) · [Product website](https://www.cliprack.app/) · [Technical architecture](ARCHITECTURE.md) · [Privacy policy](https://www.spoonfedbytes.com/cliprack/privacy/)**
 
-This repository is a public portfolio showcase. Application source code remains private.
+An iPhone and iPad app for saving videos, posts and web links into one searchable library. Capture from the iOS share sheet, organize by category and source, and return to useful content without searching across apps.
 
-## Product experience
+React Native · Expo · TypeScript · MMKV · Supabase · RevenueCat · iOS share extension
 
-- **Capture from the share sheet:** save supported links without opening the main app first.
-- **Organize a personal library:** create categories, assign colors and filter clips by category or source.
-- **Browse visually:** thumbnail grids, clip details and supported embedded playback.
-- **Multiple sources:** documented support includes YouTube, TikTok, Instagram, Facebook, Reddit, X, Pinterest, generic web links and Photos imports. Availability varies by source and content.
-- **Local and cloud modes:** guest/free libraries use device-local storage; premium mode adds authenticated cloud storage and cross-device access.
-- **Account transitions:** migration flows address guest sign-in, upgrades, downgrades and resubscription while preserving library relationships.
+## At a glance
 
-## Engineering highlights
+| | |
+| --- | --- |
+| Product | A searchable, categorized library of saved content |
+| Platform | iPhone and iPad · publicly listed on the App Store |
+| Core engineering | Share extension, account-scoped storage, local/cloud migration and metadata pipelines |
+| Explore | [Architecture and tradeoffs](ARCHITECTURE.md) |
 
-**Storage follows account state.** A common data layer routes operations to local storage or cloud storage, with separate guest and user scopes.
+## See the app
 
-**Migration is part of the product.** Moving between tiers requires duplicate handling, category relationship preservation and recovery from partial work. Downgrade flows are designed to bring cloud records back onto the device before local operation resumes.
+<a href="https://apps.apple.com/ca/app/cliprack/id6753157631"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/25/d0/bd25d06a-ce6c-3f73-6e51-917a29a691e0/IMG_3716.png/300x650bb.webp" alt="ClipRack searchable library and categories — official App Store screenshot" width="280"></a>
 
-**The extension participates in the same rules.** Capture must respect the active account, storage mode and device limits, even when the main app is not in the foreground.
+*Official App Store screenshot, linked from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
 
-**External content needs fallbacks.** URL normalization, metadata extraction, thumbnail refresh and lifecycle reconciliation handle differences between platforms.
+## What you can do
 
-## Technology
+- **Capture:** save supported links from the iOS share sheet or inside the app.
+- **Organize:** use color-coded categories, notes and custom titles.
+- **Find:** search saved content and filter by platform.
+- **Choose storage:** local free libraries or premium cloud sync across devices.
 
-React Native · Expo · TypeScript · Expo Router · MMKV · Supabase · RevenueCat · iOS share extension · WebView
+## Engineering at a glance
 
-See [Architecture](ARCHITECTURE.md) for data flow and design tradeoffs.
+| Area | Design focus |
+| --- | --- |
+| Account isolation | Guest and signed-in libraries use separate scopes; storage routing follows account state. |
+| Tier transitions | Upgrade and downgrade flows move library records while preserving category relationships and handling duplicates. |
+| Extension consistency | Capture follows the active account, storage mode and limits shared with the main application. |
+| External content | URL normalization, metadata extraction, thumbnail refresh and embed fallbacks address differences between sources. |
 
-## Status and limitations
+**[Explore the architecture →](ARCHITECTURE.md)** — system diagram, component responsibilities, data flow, tradeoffs and validation boundaries.
 
-Reviewed December 1, 2026. The private project contains TestFlight/build instructions, App Store screenshot assets and version 1.0.2 release notes. These demonstrate release preparation, **not verified public App Store availability**. No GitHub releases were present when checked; no public download link is claimed.
+## Availability and scope
 
-- Feature descriptions reflect project documentation, not a fresh end-to-end test of a distributed build.
-- Local/free libraries are device-scoped and do not provide cross-device synchronization.
-- Premium behavior depends on account, subscription and cloud configuration.
-- Embeds, metadata and thumbnails depend on third-party availability, content access and platform restrictions. Universal playback or permanent thumbnail availability is not guaranteed.
-- Photos import support does not imply that every original media file is backed up to the cloud.
+ClipRack is publicly available on the App Store for iPhone and iPad. The listing showed version 1.0.7 when reviewed. Source documentation and the distributed release can differ; this showcase has not independently tested the current store build.
 
-## Screenshots
+Free libraries are device-local. Premium sync depends on account and subscription status. Playback, metadata and thumbnails depend on third-party platforms and content availability. Photos import support does not imply cloud backup of every original media file.
 
-Existing captures were located, but their contents could not be visually verified through the current connection. They are omitted to avoid publishing account information, personal libraries or other private content. No replacement screenshots have been fabricated.
+Public listing and links reviewed December 1, 2026. Availability can vary by region.
 
-## About this repository
+## About this showcase
 
-This showcase contains a curated product description and a high-level architecture summary. It excludes application source, account data, private URLs, project identifiers, credentials and internal deployment procedures.
+This is a public portfolio overview of a private-source application. It contains curated documentation and public store imagery, without application source code, user records, credentials, deployment identifiers or private repository links.
