@@ -4,7 +4,13 @@ Save videos, posts and links into one searchable library on iPhone and iPad. Cli
 
 **[App Store](https://apps.apple.com/ca/app/cliprack/id6753157631) · [Website](https://www.cliprack.app/) · [How it's built](ARCHITECTURE.md) · [Privacy](https://www.spoonfedbytes.com/cliprack/privacy/)**
 
-<a href="https://apps.apple.com/ca/app/cliprack/id6753157631"><img src="assets/app-store.webp" alt="ClipRack library, search and categories" width="280"></a>
+<p>
+  <img src="assets/library.png" alt="ClipRack home library and categories" width="240">
+  <img src="assets/search.png" alt="ClipRack search results across platforms" width="240">
+  <img src="assets/clip-details.png" alt="ClipRack clip details, categories and notes" width="240">
+</p>
+
+*Library and categories · Search results · Clip details and notes*
 
 ## Features
 
@@ -42,4 +48,4 @@ Save videos, posts and links into one searchable library on iPhone and iPad. Cli
 
 ---
 
-Available on the App Store for iPhone and iPad. Embedded content depends on the source platform. This repository showcases the product and technical design; application source remains private. Screenshot from the official App Store listing.
+Available on the App Store for iPhone and iPad. Embedded content depends on the source platform. This repository showcases the product and technical design; application source remains private. Screenshots supplied by the app's creator.
