@@ -6,7 +6,7 @@ Save videos, posts and links into one searchable library on iPhone and iPad.
 
 <a href="https://apps.apple.com/ca/app/cliprack/id6753157631"><img src="assets/app-store.webp" alt="ClipRack library, search and categories" width="280"></a>
 
-## The app in 30 seconds
+## Features
 
 - **Save:** capture supported content from the iOS share sheet or inside the app.
 - **Organize:** add categories, notes and custom titles.
