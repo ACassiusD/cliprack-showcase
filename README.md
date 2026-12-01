@@ -19,9 +19,9 @@ React Native · Expo · TypeScript · MMKV · Supabase · RevenueCat · iOS shar
 
 ## See the app
 
-<a href="https://apps.apple.com/ca/app/cliprack/id6753157631"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/25/d0/bd25d06a-ce6c-3f73-6e51-917a29a691e0/IMG_3716.png/300x650bb.webp" alt="ClipRack searchable library and categories — official App Store screenshot" width="280"></a>
+<a href="https://apps.apple.com/ca/app/cliprack/id6753157631"><img src="assets/app-store.webp" alt="ClipRack searchable library and categories — official App Store screenshot" width="280"></a>
 
-*Official App Store screenshot, linked from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
+*Official App Store screenshot, copied from Apple's public listing. Tap the image to see the full store gallery. Store artwork may change independently of this repository.*
 
 ## What you can do
 
