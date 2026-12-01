@@ -1,52 +1,55 @@
-# ClipRack architecture
+# How ClipRack is built
 
-This conceptual summary follows the private project's feature and storage documentation. Operational identifiers, storage keys and deployment instructions are intentionally omitted.
+[Project overview](README.md) · [Engineering notes](ENGINEERING.md)
+
+ClipRack has two ways to save content: the main React Native app and an iOS share extension. Both use shared data-access code to work with the user's library.
+
+## The main parts
 
 ```mermaid
 flowchart TD
-    App[Main React Native app] --> Data[Shared data access layer]
-    Share[iOS share extension] --> Data
-    State[Account and entitlement state] --> Mode[Storage mode selection]
-    Mode --> Data
-    Data --> Local[Scoped MMKV local libraries]
-    Data --> Cloud[Authenticated cloud library]
-    Cloud --> Cache[Per-user local cache]
-    Local --> Migration[Migration and reconciliation]
-    Migration --> Cloud
-    Cloud --> Return[Downgrade transfer to device]
-    Return --> Local
-    Sources[Supported content sources] --> Metadata[URL and metadata pipeline]
-    Metadata --> Data
+    App["Main app: gallery, search and categories"] --> Data["Shared data access"]
+    Extension["iOS share extension"] --> Data
+    Gate["Account, entitlement and migration state"] --> Data
+    Data --> Local["MMKV: local libraries and cache"]
+    Data --> Cloud["Supabase: cloud library"]
+    Content["Source metadata and thumbnail services"] --> Data
 ```
 
-## Responsibilities
-
-| Component | Responsibility |
+| Part | What it does |
 | --- | --- |
-| Main app | Gallery, categories, source filters, account and storage management |
-| Share extension | Capture supported content using the active account and storage rules |
-| State services | Resolve account state, subscription entitlement and storage mode |
-| Data access | Route reads/writes, paginate results and maintain local caches |
-| Migration services | Move libraries, deduplicate records and preserve category relationships |
-| Metadata pipeline | Normalize links, resolve previews and refresh source thumbnails |
+| **Main app** | Expo Router screens and React Native components provide search, galleries, categories and account management. |
+| **Share extension** | Receives content from other apps and saves it using the active account and storage rules. |
+| **Storage gate** | Combines account, premium entitlement and migration state to determine local or cloud operation. |
+| **Data access** | Provides library operations over MMKV and Supabase, including cached data and migration state. |
+| **Migration services** | Move clips and categories between storage modes and reconcile their relationships. |
+| **Content services** | Parse supported links, fetch metadata and manage thumbnails or embedded previews. |
 
-## Storage model
+## Where a library lives
 
-Guest and free-account libraries are local, with separate scopes to avoid mixing users' records. In premium mode, the cloud library is authoritative and local storage provides a per-user cache. Subscription status determines eligibility for cloud operations.
+| User state | Storage |
+| --- | --- |
+| Guest | Device-local MMKV library |
+| Signed in, free | Separate device-local library for that account |
+| Premium, migration complete | Supabase library with a local cache |
+| Premium, migration pending | Storage routing follows the migration gate until the transition is complete |
 
-Transitions need explicit handling: guest data can be merged into a signed-in local library; upgrades transfer local records and category relationships into cloud storage; downgrades bring records back to local storage. Resubscription must reconcile changes made during local use rather than blindly replacing them with an older cloud snapshot.
+Guest and user scopes keep libraries separate when accounts change. RevenueCat supplies purchase entitlements; the app also checks migration state before switching storage behavior.
 
-## Engineering tradeoffs
+## What happens on upgrade?
 
-- **Scope isolation:** guest and signed-in libraries have different ownership boundaries.
-- **Duplicate handling:** normalized URLs and relationship merging reduce duplicate records during migration.
-- **Safe tier transitions:** over-limit local libraries should retain existing records while restricting new saves; limits are not a reason to delete a user's library.
-- **Extension consistency:** capture and main-app access use shared storage-mode rules.
-- **Responsive loading:** pagination, batched migration work, retry helpers and lifecycle refresh reduce unnecessary loading work.
-- **External dependencies:** platform metadata and embed behavior can change independently of the app.
+1. Resolve the account's entitlement and migration state.
+2. Prepare local clips and categories for transfer.
+3. Upload clips in batches, recording progress and reconciling duplicate URLs.
+4. Transfer category relationships and complete the migration flow.
+5. Use cloud mode once the storage gate allows it.
 
-## Validation boundary
+Downgrade services handle the reverse direction: bringing cloud records back onto the device for local use.
 
-The app has a verified public App Store listing. The engineering validation notes below describe the reviewed source documentation, not a current audit of the distributed release.
+## The extension and interrupted saves
 
-This summary describes documented architecture and intended migration behavior. Some source documents mix implementation details with recommended flows. It does not establish that every transition has passed current end-to-end testing, nor does it claim measured performance or complete offline cloud synchronization.
+The share extension has a different lifecycle from the main app. When a premium save cannot complete cloud authentication, the code supports retaining pending local records. The main app can flush those records later when the account is ready for cloud access.
+
+[Read the engineering notes](ENGINEERING.md) for retry behavior, category remapping and testing.
+
+*Based on the reviewed private source. Application source and deployment configuration remain private.*
